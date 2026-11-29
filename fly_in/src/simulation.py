@@ -73,7 +73,8 @@ class Simulation:
             drone_move: str = drone.drone_nb + "-" + next_hub
             moves.append(drone_move)
         result = " ".join(moves)
-        print(result)
+        if moves:
+            print(result)
 
     def run(self) -> None:
         """
