@@ -11,7 +11,7 @@ from src import (Parser,
                  RenderMap)
 from src.validation import Validator
 from src.simulation import Simulation
-
+from maps_check import run_all
 
 if TYPE_CHECKING:
     from src import Drone, Hub, Connection
@@ -47,18 +47,21 @@ def validation(parsed_hub: tuple[HubData, ...]) -> None:
     hubs_validator.unique_zone()
 
 
+def all_maps(path_list: list[str]) -> None:
+    for path in path_list:
+        parsed_drone, parsed_hub, parsed_conn = parse_all(path)
+        drones_list, hubs_list, conns_list = run_factory(parsed_drone,
+                                                         parsed_hub,
+                                                         parsed_conn)
+        new_graph = Graph(hubs_list, conns_list)
+        D = Dijkstra(new_graph)
+        shortest = D.shortest_distances()
+        drone_sim = Simulation(new_graph, drones_list, shortest)
+        drone_sim.run()
+
+
 if __name__ == "__main__":
-    '''
-    file names:
-    "./maps/easy/01_linear_path.txt"
-    "./maps/easy/02_simple_fork.txt"
-    "./maps/easy/03_basic_capacity.txt"
-    "./maps/medium/01_dead_end_trap.txt"
-    "./maps/medium/02_circular_loop.txt"
-    "./maps/medium/03_priority_puzzle.txt"
-    "./maps/test/00_test_maps.txt"
-    '''
-    file_name = "./maps/medium/02_circular_loop.txt"
+    file_name = "./maps/easy/01_linear_path.txt"
     try:
         parsed_drone, parsed_hub, parsed_conn = parse_all(file_name)
         validation(parsed_hub)
@@ -68,13 +71,13 @@ if __name__ == "__main__":
         new_graph = Graph(hubs_list, conns_list)
         D = Dijkstra(new_graph)
         shortest = D.shortest_distances()
-        print(f"shortest path: {shortest}")
-        print(f"Number of Drones: {len(drones_list)}")
-        drone_sim = Simulation(new_graph, drones_list, shortest)
-        drone_sim.run()
+        path_list = run_all()
+        all_maps(path_list)
+        # drone_sim = Simulation(new_graph, drones_list, shortest)
+        # drone_sim.run()
         # display
-        display_map = RenderMap(hubs_list, conns_list)
-        display_map.render_map()
+        # display_map = RenderMap(hubs_list, conns_list)
+        # display_map.render_map()
     except (ParseError, ValidationError, ValueError) as e:
         print(f"[Error] {e}", file=sys.stderr)
         sys.exit(1)

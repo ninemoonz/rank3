@@ -76,7 +76,7 @@ class Simulation:
         if moves:
             print(result)
 
-    def run(self) -> None:
+    def run(self) -> int:
         """
         run method is a loop which will keep going until all the drones arrive.
         """
@@ -84,7 +84,7 @@ class Simulation:
         while not self.all_arrived():
             self.one_turn()
             turn_counter += 1
-        print(f"turn: {turn_counter}")
+        return turn_counter
 
     def all_arrived(self) -> bool:
         """
