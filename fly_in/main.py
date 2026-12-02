@@ -11,8 +11,6 @@ from src import (Parser,
                  RenderMap)
 from src.validation import Validator
 from src.simulation import Simulation
-from maps_check import run_all
-
 if TYPE_CHECKING:
     from src import Drone, Hub, Connection
 
@@ -47,19 +45,6 @@ def validation(parsed_hub: tuple[HubData, ...]) -> None:
     hubs_validator.unique_zone()
 
 
-def all_maps(path_list: list[str]) -> None:
-    for path in path_list:
-        parsed_drone, parsed_hub, parsed_conn = parse_all(path)
-        drones_list, hubs_list, conns_list = run_factory(parsed_drone,
-                                                         parsed_hub,
-                                                         parsed_conn)
-        new_graph = Graph(hubs_list, conns_list)
-        D = Dijkstra(new_graph)
-        shortest = D.shortest_distances()
-        drone_sim = Simulation(new_graph, drones_list, shortest)
-        drone_sim.run()
-
-
 if __name__ == "__main__":
     file_name = "./maps/easy/01_linear_path.txt"
     try:
@@ -71,8 +56,6 @@ if __name__ == "__main__":
         new_graph = Graph(hubs_list, conns_list)
         D = Dijkstra(new_graph)
         shortest = D.shortest_distances()
-        path_list = run_all()
-        all_maps(path_list)
         # drone_sim = Simulation(new_graph, drones_list, shortest)
         # drone_sim.run()
         # display

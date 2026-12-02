@@ -4,12 +4,16 @@ from src.graph_gen import Graph
 
 class Simulation:
     def __init__(self,
-                 graph: Graph, drones: list[Drone], path: list[str]) -> None:
+                 graph: Graph,
+                 drones: list[Drone],
+                 path: list[str],
+                 print_moves: bool = True) -> None:
         self.graph = graph
         self.drones = drones
         self.path = path
         self.position: dict[str, str] = {}  # drone_name: hub_name
         self.in_transit: dict[str, str] = {}  # drone_name: next_hub
+        self.print_moves: bool = print_moves
 
         for drone in self.drones:
             self.position[drone.drone_nb] = self.graph.start
@@ -73,7 +77,7 @@ class Simulation:
             drone_move: str = drone.drone_nb + "-" + next_hub
             moves.append(drone_move)
         result = " ".join(moves)
-        if moves:
+        if moves and self.print_moves:
             print(result)
 
     def run(self) -> int:
