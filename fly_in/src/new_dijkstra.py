@@ -59,4 +59,6 @@ class Dijkstra:
         paths: list[list[str]] = []
         paths.append(first_path)
         to_block = first_path[1:-1]
-        print(to_block)
+        for hub in to_block:
+            new_path = self.shortest_distances({hub})
+        return new_path
