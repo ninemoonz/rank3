@@ -8,7 +8,7 @@ class Dijkstra:
         self.start = graph.start
         self.end = graph.end
 
-    def shortest_distances(self) -> list[str]:
+    def shortest_distances(self, excluded: set[str]) -> list[str]:
         # Initialize the values of all nodes with infinity
         distances: dict[str, float] = {}
         for node in self.graph:
@@ -29,6 +29,8 @@ class Dijkstra:
             visited.add(current_node)
 
             for neighbor, weight in self.graph[current_node].items():
+                if neighbor in excluded:
+                    continue
                 distance_so_far = current_distance + weight
                 if distance_so_far < distances[neighbor]:
                     distances[neighbor] = distance_so_far

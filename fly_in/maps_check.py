@@ -53,7 +53,7 @@ def all_maps(level_name: tuple[str, str, str]) -> None:
                                                          parsed_conn)
         new_graph = Graph(hubs_list, conns_list)
         D = Dijkstra(new_graph)
-        shortest = D.shortest_distances()
+        shortest = D.shortest_distances(set())
         drone_sim = Simulation(new_graph, drones_list, shortest, False)
         turn_used: int = drone_sim.run()
         print(f"{level}-{name} | Turn: {turn_used}")
