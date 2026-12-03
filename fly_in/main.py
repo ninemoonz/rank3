@@ -51,22 +51,30 @@ if __name__ == "__main__":
         # parsing map text file
         parsed_drone, parsed_hub, parsed_conn = parse_all(file_name)
         validation(parsed_hub)
+
         # make list of objects for each objects
         drones_list, hubs_list, conns_list = run_factory(parsed_drone,
                                                          parsed_hub,
                                                          parsed_conn)
+
         # create graph map based on the coordination of each hubs
         new_graph = Graph(hubs_list, conns_list)
+
         # Find the shortest path from the graph map
         D = Dijkstra(new_graph)
         shortest = D.shortest_distances(set())
         print(f"shortest: {shortest}")
+
         # Find the most optimized moves for drone to get to the goal
         drone_sim = Simulation(new_graph, drones_list, shortest)
         drone_sim.run()
+
         # display rendering through pygame
-        display_map = RenderMap(hubs_list, conns_list)
-        display_map.render_map()
+        # display_map = RenderMap(hubs_list, conns_list)
+        # display_map.render_map()
+
+        # TEST
+        D.new_paths()
     except (ParseError, ValidationError, ValueError) as e:
         print(f"[Error] {e}", file=sys.stderr)
         sys.exit(1)

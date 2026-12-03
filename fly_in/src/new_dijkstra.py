@@ -53,3 +53,10 @@ class Dijkstra:
             step = predecessors[step]
         path.reverse()
         return path
+
+    def new_paths(self) -> list[list[str]]:
+        first_path = self.shortest_distances(set())
+        paths: list[list[str]] = []
+        paths.append(first_path)
+        to_block = first_path[1:-1]
+        print(to_block)
