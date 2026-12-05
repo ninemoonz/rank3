@@ -61,4 +61,5 @@ class Dijkstra:
         to_block = first_path[1:-1]
         for hub in to_block:
             new_path = self.shortest_distances({hub})
-        return new_path
+            paths.append(new_path)
+        return paths

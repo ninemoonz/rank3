@@ -63,8 +63,7 @@ if __name__ == "__main__":
         # Find the shortest path from the graph map
         D = Dijkstra(new_graph)
         shortest = D.shortest_distances(set())
-        print(f"shortest: {shortest}")
-
+        
         # Find the most optimized moves for drone to get to the goal
         drone_sim = Simulation(new_graph, drones_list, shortest)
         drone_sim.run()
@@ -74,7 +73,9 @@ if __name__ == "__main__":
         # display_map.render_map()
 
         # TEST
-        D.new_paths()
+        path_list = D.new_paths()
+        for path in path_list:
+            print(path)
     except (ParseError, ValidationError, ValueError) as e:
         print(f"[Error] {e}", file=sys.stderr)
         sys.exit(1)
